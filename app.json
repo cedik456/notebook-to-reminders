@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Notebook Reminder",
+    "slug": "notebook-to-reminder-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "notebookreminder",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.local.notebookreminder"
+    },
+    "android": {
+      "package": "com.local.notebookreminder"
+    },
+    "plugins": ["expo-router", "expo-notifications"],
+    "extra": {
+      "offlineFirst": true
+    }
+  }
+}
