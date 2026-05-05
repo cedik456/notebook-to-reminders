@@ -13,7 +13,17 @@
     "android": {
       "package": "com.local.notebookreminder"
     },
-    "plugins": ["expo-router", "expo-notifications"],
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow Notebook Reminder to take notebook photos.",
+          "photosPermission": "Allow Notebook Reminder to choose notebook photos."
+        }
+      ]
+    ],
     "extra": {
       "offlineFirst": true
     }

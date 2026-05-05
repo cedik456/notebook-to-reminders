@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import { CalendarDays, Home, ScanLine } from "lucide-react-native";
 import { ComponentType } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "../../src/theme";
 
@@ -9,7 +9,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false
+        headerShown: false,
       }}
       tabBar={(props) => <FloatingTabBar {...props} />}
     >
@@ -20,37 +20,44 @@ export default function TabLayout() {
   );
 }
 
-const tabMeta: Record<string, { label: string; icon: ComponentType<{ size: number; color: string; fill?: string }> }> = {
+const tabMeta: Record<
+  string,
+  {
+    label: string;
+    icon: ComponentType<{ size: number; color: string; fill?: string }>;
+  }
+> = {
   index: { label: "Today", icon: Home },
   scan: { label: "Scan", icon: ScanLine },
-  plans: { label: "Plans", icon: CalendarDays }
+  plans: { label: "Plans", icon: CalendarDays },
 };
 
 function FloatingTabBar({ state, descriptors, navigation }: any) {
   const insets = useSafeAreaInsets();
+  const bottomOffset = Platform.OS === "web" ? 12 : Math.max(insets.bottom - 10, 12);
 
   return (
     <View
       pointerEvents="box-none"
       className="absolute left-0 right-0"
-      style={{
-        bottom: Math.max(insets.bottom, 10) + 8
-      }}
+      style={{ bottom: bottomOffset }}
     >
-      <View className="mx-page h-nav flex-row items-center justify-around rounded-nav border border-black/5 bg-app-surface px-3 shadow-soft">
+      <View style={styles.shell}>
         {state.routes.map((route: any, index: number) => {
           const focused = state.index === index;
           const options = descriptors[route.key]?.options ?? {};
-          const meta = tabMeta[route.name] ?? { label: options.title ?? route.name, icon: Home };
+          const meta = tabMeta[route.name] ?? {
+            label: options.title ?? route.name,
+            icon: Home,
+          };
           const Icon = meta.icon;
-          const isScan = route.name === "scan";
           const color = focused ? colors.primary : colors.muted;
 
           function onPress() {
             const event = navigation.emit({
               type: "tabPress",
               target: route.key,
-              canPreventDefault: true
+              canPreventDefault: true,
             });
 
             if (!focused && !event.defaultPrevented) {
@@ -65,18 +72,25 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
               accessibilityState={focused ? { selected: true } : {}}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               onPress={onPress}
-              className="h-full flex-1 items-center justify-center"
+              className="items-center justify-center flex-1 h-full"
             >
               <View
-                className={`items-center justify-center ${
-                  isScan
-                    ? `-mt-2 h-11 w-11 rounded-full ${focused ? "bg-app-primary" : "bg-app-primary-soft"}`
-                    : "h-icon-sm w-icon-sm rounded-full"
-                }`}
+                style={[
+                  styles.iconPocket,
+                  focused ? styles.iconPocketActive : null,
+                ]}
               >
-                <Icon size={isScan ? 22 : 21} color={isScan && focused ? "#FFFFFF" : color} fill={!isScan && focused ? color : "transparent"} />
+                <Icon
+                  size={22}
+                  color={color}
+                  fill={route.name === "index" && focused ? color : "transparent"}
+                />
               </View>
-              <Text className={`mt-0.5 text-xs font-bold ${focused ? "text-app-primary" : "text-app-muted"}`}>{meta.label}</Text>
+              <Text
+                className={`mt-0.5 text-[11px] font-bold ${focused ? "text-app-primary" : "text-app-muted"}`}
+              >
+                {meta.label}
+              </Text>
             </Pressable>
           );
         })}
@@ -84,3 +98,33 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  shell: {
+    alignItems: "center",
+    alignSelf: "center",
+    backgroundColor: colors.surface,
+    borderRadius: 32,
+    flexDirection: "row",
+    height: 64,
+    justifyContent: "space-around",
+    maxWidth: 430,
+    paddingHorizontal: 10,
+    shadowColor: "#111827",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
+    width: "86%",
+  },
+  iconPocket: {
+    alignItems: "center",
+    borderRadius: 20,
+    height: 34,
+    justifyContent: "center",
+    width: 44,
+  },
+  iconPocketActive: {
+    backgroundColor: "rgba(37, 99, 235, 0.1)",
+  },
+});

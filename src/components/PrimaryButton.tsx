@@ -9,6 +9,9 @@ type Props = {
 };
 
 export function PrimaryButton({ children, onPress, disabled, style }: Props) {
+  const shouldWrapText =
+    typeof children === "string" || typeof children === "number";
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -19,7 +22,11 @@ export function PrimaryButton({ children, onPress, disabled, style }: Props) {
       }`}
       style={style}
     >
-      <Text className="text-base font-extrabold text-white">{children}</Text>
+      {shouldWrapText ? (
+        <Text className="text-base font-extrabold text-white">{children}</Text>
+      ) : (
+        children
+      )}
     </Pressable>
   );
 }

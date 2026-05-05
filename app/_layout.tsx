@@ -1,6 +1,5 @@
 import "react-native-gesture-handler";
 import "../global.css";
-
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { PlanProvider } from "../src/storage/PlanContext";
@@ -13,9 +12,13 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: colors.background }
+          contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="review-tasks" />
+        <Stack.Screen name="reminder-setup" />
+      </Stack>
     </PlanProvider>
   );
 }
