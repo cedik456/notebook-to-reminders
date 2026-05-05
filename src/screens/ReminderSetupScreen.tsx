@@ -1,13 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Clock } from "lucide-react-native";
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { Screen } from "../components/Screen";
 import { draftToTask } from "../services/planFactory";
 import { scheduleTaskNotification } from "../services/notificationService";
 import { usePlans } from "../storage/PlanContext";
-import { colors, shadow } from "../theme";
+import { colors } from "../theme";
 import { DraftTask, TaskItem } from "../types/plan";
 import { todayKey } from "../utils/date";
 import { createId } from "../utils/id";
@@ -69,19 +69,19 @@ export function ReminderSetupScreen() {
 
   return (
     <Screen>
-      <View style={styles.headerIcon}>
+      <View className="mt-2.5 h-14 w-14 items-center justify-center self-center rounded-full bg-app-primary-soft">
         <Clock size={28} color={colors.text} />
       </View>
-      <Text style={styles.title}>Reminder times</Text>
-      <Text style={styles.subtitle}>AI suggested times. You can adjust any time.</Text>
+      <Text className="mt-4 text-center text-xl font-black text-app-ink">Reminder times</Text>
+      <Text className="mb-5 mt-1 text-center text-sm text-app-muted">AI suggested times. You can adjust any time.</Text>
 
-      <View style={styles.list}>
+      <View className="mb-5 gap-2.5">
         {tasks.map((task) => (
-          <View key={task.id} style={styles.card}>
-            <Text numberOfLines={1} style={styles.taskTitle}>
+          <View key={task.id} className="rounded-xl bg-app-surface p-3 shadow-soft">
+            <Text numberOfLines={1} className="mb-2 text-sm font-black text-app-ink">
               {task.title}
             </Text>
-            <View style={styles.chips}>
+            <View className="flex-row flex-wrap gap-2">
               {task.suggestedTimes.map((time) => (
                 <TimeChip key={time} label={time} selected={task.selectedReminderTime === time} onPress={() => selectTime(task.id, time)} />
               ))}
@@ -112,75 +112,8 @@ function parseTasks(value?: string) {
 
 function TimeChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={[styles.chip, selected && styles.selectedChip]}>
-      <Text style={[styles.chipText, selected && styles.selectedChipText]}>{label}</Text>
+    <Pressable onPress={onPress} className={`min-h-8 items-center justify-center rounded-lg px-3 ${selected ? "bg-app-primary" : "bg-neutral-100"}`}>
+      <Text className={`text-xs font-extrabold ${selected ? "text-white" : "text-app-ink"}`}>{label}</Text>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  headerIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.softBlue,
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "center",
-    marginTop: 10
-  },
-  title: {
-    marginTop: 16,
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "900",
-    textAlign: "center"
-  },
-  subtitle: {
-    marginTop: 5,
-    color: colors.muted,
-    fontSize: 13,
-    textAlign: "center",
-    marginBottom: 18
-  },
-  list: {
-    gap: 10,
-    marginBottom: 18
-  },
-  card: {
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    padding: 12,
-    ...shadow
-  },
-  taskTitle: {
-    color: colors.text,
-    fontSize: 13,
-    fontWeight: "900",
-    marginBottom: 8
-  },
-  chips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 7
-  },
-  chip: {
-    minHeight: 32,
-    paddingHorizontal: 11,
-    borderRadius: 8,
-    backgroundColor: "#F3F4F6",
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  selectedChip: {
-    backgroundColor: colors.primary
-  },
-  chipText: {
-    color: colors.text,
-    fontSize: 12,
-    fontWeight: "800"
-  },
-  selectedChipText: {
-    color: "#FFFFFF"
-  }
-});

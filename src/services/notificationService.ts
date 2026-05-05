@@ -4,6 +4,8 @@ import { Platform } from "react-native";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false
   })
@@ -35,7 +37,10 @@ export async function scheduleTaskNotification(title: string, timeLabel: string)
       title,
       body: "From today's notebook plan"
     },
-    trigger
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: trigger
+    }
   });
 
   return { status: "scheduled" as const, notificationId };

@@ -1,11 +1,11 @@
 import { useRouter } from "expo-router";
 import { Bell, CalendarDays, ChevronRight, Flame, ScanLine } from "lucide-react-native";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { Screen } from "../components/Screen";
 import { TaskRow } from "../components/TaskRow";
 import { usePlans } from "../storage/PlanContext";
-import { colors, shadow } from "../theme";
+import { colors } from "../theme";
 import { displayDate, todayKey } from "../utils/date";
 
 export function TodayScreen() {
@@ -15,41 +15,41 @@ export function TodayScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
+      <View className="mb-5 flex-row items-center justify-between">
         <View>
-          <Text style={styles.title}>Today's Plan</Text>
-          <Text style={styles.date}>{displayDate(dateKey)}</Text>
+          <Text className="text-3xl font-black text-app-ink">Today's Plan</Text>
+          <Text className="mt-1 text-sm text-app-muted">{displayDate(dateKey)}</Text>
         </View>
-        <Pressable accessibilityRole="button" style={styles.bell}>
+        <Pressable accessibilityRole="button" className="h-11 w-11 items-center justify-center rounded-full bg-app-surface shadow-soft">
           <Bell size={19} color={colors.text} />
         </Pressable>
       </View>
 
-      <View style={styles.scanCard}>
-        <View style={styles.scanIcon}>
+      <View className="mb-3.5 items-center rounded-app bg-app-primary-soft p-7">
+        <View className="mb-2 h-20 w-20 items-center justify-center">
           <ScanLine size={42} color={colors.primary} />
         </View>
         <PrimaryButton onPress={() => router.push("/scan")}>Scan notebook</PrimaryButton>
-        <Text style={styles.scanHint}>Snap a photo of your handwritten plan</Text>
+        <Text className="mt-3 text-xs text-app-muted">Snap a photo of your handwritten plan</Text>
       </View>
 
-      <View style={styles.streakCard}>
-        <View style={styles.streakIcon}>
+      <View className="mb-3.5 min-h-nav flex-row items-center gap-3 rounded-2xl bg-app-warm p-4">
+        <View className="h-9 w-9 items-center justify-center rounded-full">
           <Flame size={22} color="#F97316" fill="#FDBA74" />
         </View>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.streakTitle}>{streak > 0 ? `${streak}-day streak` : "Start today's streak"}</Text>
-          <Text style={styles.streakHint}>{streak > 0 ? "Keep it going!" : "Scan a plan to begin"}</Text>
+        <View className="flex-1">
+          <Text className="text-base font-black text-app-ink">{streak > 0 ? `${streak}-day streak` : "Start today's streak"}</Text>
+          <Text className="mt-0.5 text-xs text-app-warm-ink">{streak > 0 ? "Keep it going!" : "Scan a plan to begin"}</Text>
         </View>
         <ChevronRight size={20} color="#C79236" />
       </View>
 
-      <View style={styles.planCard}>
+      <View className="min-h-48 rounded-app bg-app-surface p-4 shadow-soft">
         {todayPlan ? (
           <>
-            <View style={styles.cardHeader}>
-              <Text style={styles.sectionTitle}>Imported tasks</Text>
-              <Text style={styles.statusText}>
+            <View className="mb-2.5 flex-row items-center justify-between">
+              <Text className="text-lg font-black text-app-ink">Imported tasks</Text>
+              <Text className="text-xs font-bold text-app-muted">
                 {todayPlan.tasks.filter((task) => task.completed).length}/{todayPlan.tasks.length} done
               </Text>
             </View>
@@ -63,140 +63,15 @@ export function TodayScreen() {
             ))}
           </>
         ) : (
-          <View style={styles.empty}>
-            <View style={styles.emptyIcon}>
+          <View className="min-h-44 items-center justify-center">
+            <View className="mb-3 h-11 w-11 items-center justify-center rounded-full bg-neutral-100">
               <CalendarDays size={24} color={colors.muted} />
             </View>
-            <Text style={styles.emptyTitle}>No plan yet</Text>
-            <Text style={styles.emptyText}>Ready to capture your plan and turn it into reminders.</Text>
+            <Text className="text-base font-black text-app-ink">No plan yet</Text>
+            <Text className="mt-1.5 max-w-56 text-center text-xs leading-4 text-app-muted">Ready to capture your plan and turn it into reminders.</Text>
           </View>
         )}
       </View>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 18
-  },
-  title: {
-    fontSize: 30,
-    color: colors.text,
-    fontWeight: "900",
-    letterSpacing: 0
-  },
-  date: {
-    color: colors.muted,
-    fontSize: 14,
-    marginTop: 4
-  },
-  bell: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.surface,
-    ...shadow
-  },
-  scanCard: {
-    borderRadius: 18,
-    backgroundColor: colors.softBlue,
-    padding: 28,
-    alignItems: "center",
-    marginBottom: 14
-  },
-  scanIcon: {
-    width: 78,
-    height: 78,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 8
-  },
-  scanHint: {
-    marginTop: 12,
-    color: colors.muted,
-    fontSize: 12
-  },
-  streakCard: {
-    minHeight: 68,
-    borderRadius: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    padding: 16,
-    backgroundColor: colors.warm,
-    marginBottom: 14
-  },
-  streakIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  streakTitle: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "900"
-  },
-  streakHint: {
-    color: colors.warmText,
-    fontSize: 12,
-    marginTop: 2
-  },
-  planCard: {
-    borderRadius: 18,
-    backgroundColor: colors.surface,
-    padding: 16,
-    minHeight: 190,
-    ...shadow
-  },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 10
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: "900"
-  },
-  statusText: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "700"
-  },
-  empty: {
-    minHeight: 170,
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  emptyIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: "#F3F4F6",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 12
-  },
-  emptyTitle: {
-    color: colors.text,
-    fontSize: 16,
-    fontWeight: "900"
-  },
-  emptyText: {
-    color: colors.muted,
-    textAlign: "center",
-    marginTop: 6,
-    maxWidth: 220,
-    fontSize: 12,
-    lineHeight: 17
-  }
-});

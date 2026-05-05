@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, ViewStyle } from "react-native";
-import { colors } from "../theme";
+import { Pressable, Text, ViewStyle } from "react-native";
 
 type Props = {
   children: ReactNode;
@@ -15,30 +14,12 @@ export function PrimaryButton({ children, onPress, disabled, style }: Props) {
       accessibilityRole="button"
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, disabled && styles.disabled, pressed && !disabled && styles.pressed, style]}
+      className={`min-h-touch-lg items-center justify-center rounded-control bg-app-primary ${
+        disabled ? "opacity-45" : "active:bg-app-primary-dark"
+      }`}
+      style={style}
     >
-      <Text style={styles.label}>{children}</Text>
+      <Text className="text-base font-extrabold text-white">{children}</Text>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    minHeight: 56,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.primary
-  },
-  disabled: {
-    opacity: 0.45
-  },
-  pressed: {
-    backgroundColor: colors.primaryDark
-  },
-  label: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "800"
-  }
-});

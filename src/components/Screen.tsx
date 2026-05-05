@@ -1,37 +1,21 @@
 import { ReactNode } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing } from "../theme";
 
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   if (!scroll) {
     return (
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.content}>{children}</View>
+      <SafeAreaView className="flex-1 bg-app-bg">
+        <View className="flex-1 p-page">{children}</View>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <SafeAreaView className="flex-1 bg-app-bg">
+      <ScrollView className="flex-1" contentContainerClassName="px-page pb-32 pt-page" showsVerticalScrollIndicator={false}>
         {children}
       </ScrollView>
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: colors.background
-  },
-  content: {
-    flex: 1,
-    padding: spacing.page
-  },
-  scroll: {
-    padding: spacing.page,
-    paddingBottom: 118
-  }
-});

@@ -1,5 +1,5 @@
 import { Check, GripVertical, Pencil, Trash2 } from "lucide-react-native";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { colors } from "../theme";
 
 type Props = {
@@ -13,13 +13,15 @@ type Props = {
 
 export function TaskRow({ title, completed, editable, onChangeTitle, onToggle, onDelete }: Props) {
   return (
-    <View style={styles.row}>
+    <View className="mb-2 min-h-task-row flex-row items-center gap-2.5 rounded-xl border border-app-line bg-app-surface px-3">
       <GripVertical size={17} color="#C5CBD3" />
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked: completed }}
         onPress={onToggle}
-        style={[styles.circle, completed && styles.checkedCircle]}
+        className={`h-check w-check items-center justify-center rounded-full border ${
+          completed ? "border-app-primary bg-app-primary" : "border-slate-400 bg-app-surface"
+        }`}
       >
         {completed ? <Check size={14} color="#FFFFFF" strokeWidth={3} /> : null}
       </Pressable>
@@ -28,11 +30,11 @@ export function TaskRow({ title, completed, editable, onChangeTitle, onToggle, o
           value={title}
           onChangeText={onChangeTitle}
           placeholder="Task"
-          style={styles.input}
+          className="min-h-11 flex-1 text-sm font-semibold text-app-ink"
           placeholderTextColor={colors.muted}
         />
       ) : (
-        <Text numberOfLines={2} style={[styles.title, completed && styles.completed]}>
+        <Text numberOfLines={2} className={`flex-1 text-sm font-semibold ${completed ? "text-app-muted line-through" : "text-app-ink"}`}>
           {title}
         </Text>
       )}
@@ -46,49 +48,3 @@ export function TaskRow({ title, completed, editable, onChangeTitle, onToggle, o
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    minHeight: 52,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingHorizontal: 12,
-    marginBottom: 9
-  },
-  circle: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 1.4,
-    borderColor: "#B8C0CC",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.surface
-  },
-  checkedCircle: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary
-  },
-  title: {
-    flex: 1,
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "600"
-  },
-  completed: {
-    color: colors.muted,
-    textDecorationLine: "line-through"
-  },
-  input: {
-    flex: 1,
-    minHeight: 42,
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "600"
-  }
-});

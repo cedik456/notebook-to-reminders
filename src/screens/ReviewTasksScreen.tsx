@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Plus, Sparkles } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { Screen } from "../components/Screen";
 import { TaskRow } from "../components/TaskRow";
@@ -66,31 +66,31 @@ export function ReviewTasksScreen() {
 
   return (
     <Screen>
-      <View style={styles.headerIcon}>
+      <View className="mt-2.5 h-14 w-14 items-center justify-center self-center rounded-full bg-app-primary-soft">
         <Sparkles size={28} color={colors.primary} />
       </View>
-      <Text style={styles.title}>AI cleaned your plan</Text>
-      <Text style={styles.subtitle}>We cleaned it up and made it easy to act on.</Text>
+      <Text className="mt-4 text-center text-xl font-black text-app-ink">AI cleaned your plan</Text>
+      <Text className="mb-5 mt-1 text-center text-sm text-app-muted">We cleaned it up and made it easy to act on.</Text>
 
-      <View style={styles.list}>
+      <View className="mb-2">
         {tasks.map((task, index) => (
-          <View key={task.id} style={styles.rowWrap}>
+          <View key={task.id} className="mb-1">
             <TaskRow title={task.title} editable onChangeTitle={(title) => updateTask(task.id, title)} onDelete={() => deleteTask(task.id)} />
-            <View style={styles.reorder}>
-              <Pressable disabled={index === 0} onPress={() => moveTask(task.id, -1)} style={styles.reorderButton}>
-                <Text style={[styles.reorderText, index === 0 && styles.disabledText]}>Up</Text>
+            <View className="mb-1 flex-row justify-end gap-2">
+              <Pressable disabled={index === 0} onPress={() => moveTask(task.id, -1)} className="px-2.5 py-1">
+                <Text className={`text-xs font-extrabold ${index === 0 ? "text-slate-300" : "text-app-primary"}`}>Up</Text>
               </Pressable>
-              <Pressable disabled={index === tasks.length - 1} onPress={() => moveTask(task.id, 1)} style={styles.reorderButton}>
-                <Text style={[styles.reorderText, index === tasks.length - 1 && styles.disabledText]}>Down</Text>
+              <Pressable disabled={index === tasks.length - 1} onPress={() => moveTask(task.id, 1)} className="px-2.5 py-1">
+                <Text className={`text-xs font-extrabold ${index === tasks.length - 1 ? "text-slate-300" : "text-app-primary"}`}>Down</Text>
               </Pressable>
             </View>
           </View>
         ))}
       </View>
 
-      <Pressable onPress={addTask} style={styles.addButton}>
+      <Pressable onPress={addTask} className="mb-3.5 h-11 flex-row items-center justify-center gap-2">
         <Plus size={17} color={colors.primary} />
-        <Text style={styles.addText}>Add task</Text>
+        <Text className="text-sm font-black text-app-primary">Add task</Text>
       </Pressable>
 
       <PrimaryButton
@@ -119,67 +119,3 @@ function parseTasks(value?: string) {
     return [];
   }
 }
-
-const styles = StyleSheet.create({
-  headerIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.softBlue,
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "center",
-    marginTop: 10
-  },
-  title: {
-    marginTop: 16,
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "900",
-    textAlign: "center"
-  },
-  subtitle: {
-    marginTop: 5,
-    color: colors.muted,
-    fontSize: 13,
-    textAlign: "center",
-    marginBottom: 18
-  },
-  list: {
-    marginBottom: 8
-  },
-  rowWrap: {
-    marginBottom: 4
-  },
-  reorder: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    gap: 8,
-    marginBottom: 4
-  },
-  reorderButton: {
-    paddingHorizontal: 10,
-    paddingVertical: 4
-  },
-  reorderText: {
-    color: colors.primary,
-    fontSize: 12,
-    fontWeight: "800"
-  },
-  disabledText: {
-    color: "#C6CDD7"
-  },
-  addButton: {
-    height: 42,
-    flexDirection: "row",
-    gap: 7,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 14
-  },
-  addText: {
-    color: colors.primary,
-    fontSize: 14,
-    fontWeight: "900"
-  }
-});
